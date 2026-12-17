@@ -1,0 +1,11 @@
+www.spacelibre.cn {
+    handle /hooks/github {
+        reverse_proxy 127.0.0.1:9891
+    }
+    handle {
+        root * /srv/spacelibre/current
+        encode zstd gzip
+        header Cache-Control "no-cache"
+        file_server
+    }
+}

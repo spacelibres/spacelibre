@@ -1,0 +1,17 @@
+[Unit]
+Description=Build and publish spacelibre main
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=slbuild
+ExecStartPre=+/usr/bin/rm -f /run/spacelibre-hook/pending
+ExecStart=/bin/bash /opt/spacelibre/build.sh
+TimeoutStartSec=600
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/spacelibre /var/lib/slbuild
+ProtectHome=true
+MemoryMax=900M
+Nice=10

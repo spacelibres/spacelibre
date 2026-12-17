@@ -1,0 +1,16 @@
+[Unit]
+Description=spacelibre GitHub webhook
+After=network.target
+
+[Service]
+User=slhook
+RuntimeDirectory=spacelibre-hook
+ExecStart=/usr/bin/python3 /opt/spacelibre/hook.py
+Restart=always
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

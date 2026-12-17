@@ -9,3 +9,9 @@
 
 ## 来源
 标志与色板来自 https://github.com/spacelibres/vi 的 Electric Orbit 浅色方案。地图使用 Natural Earth 公有领域数据，经 world-atlas 2 转换为 land-110m.json。轨道为示意图。
+
+## 生产部署
+
+https://www.spacelibre.cn/hooks/github 接收 GitHub push 事件。独立的 slhook 用户读取 /etc/spacelibre.key 验签，通过 systemd 路径单元通知 slbuild 拉取公开仓库 main 最新版本。连续推送可合并。Caddy 只提供 /srv/spacelibre/current 静态文件。通过 https://www.spacelibre.cn/revision.txt 核对提交。
+
+在 VPS 使用 journalctl -u spacelibre-build 查看日志，构建失败时可用 systemctl start spacelibre-build 重试。回滚请将 /srv/spacelibre/current 软链接原子切换至上一个 release 目录，同时修复 main，避免下一次推送覆盖回滚。deploy 下的服务配置由管理员单独安装，业务推送不会替换 /opt/spacelibre 下的部署脚本、systemd 单元或 Caddy 配置。维护 LEOPNT 别名时请勿重新加入 www.spacelibre.cn。
