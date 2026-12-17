@@ -16,7 +16,7 @@ import {
   Menu,
   X,
 } from "lucide-vue-next";
-import OrbitArt from "./OrbitArt.vue";
+
 import tokens from "./palette-tokens.json";
 import mark from "./horizontal.svg?raw";
 import favicon from "./icon.svg?raw";
@@ -93,6 +93,13 @@ window.addEventListener("scroll", () => {
           >{{ t[i + 1] }}</a
         >
       </nav>
+      <label class="palette"
+        ><Palette :size="18" /><select aria-label="VI" v-model.number="theme">
+          <option v-for="(item, i) in tokens" :value="i">
+            {{ item.name }}
+          </option>
+        </select></label
+      >
       <label
         ><Globe2 :size="18" />{{ t[0] }}<ChevronDown :size="15" /><select
           aria-label="Language"
@@ -118,7 +125,20 @@ window.addEventListener("scroll", () => {
   </header>
   <main id="home">
     <section class="hero">
-      <OrbitArt />
+      <svg
+        class="art"
+        viewBox="0 0 1440 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-20 94 Q740 100 1460 10"
+          stroke="var(--primary)"
+          stroke-opacity=".22"
+          fill="none"
+        />
+        <circle cx="1170" cy="42" r="4" fill="var(--primary)" />
+      </svg>
       <div class="wrap stage">
         <div class="copy">
           <strong><i />{{ t[5] }}</strong>
@@ -132,16 +152,6 @@ window.addEventListener("scroll", () => {
             ><a :href="git" target="_blank"
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
-          </div>
-          <div class="swatches">
-            <button
-              v-for="(option, i) in tokens"
-              :title="option.name"
-              :aria-label="option.name"
-              :aria-pressed="theme === i"
-              @click="theme = i"
-              :style="{ '--swatch': option.colors.primary }"
-            ></button>
           </div>
         </div>
       </div>
@@ -165,39 +175,11 @@ window.addEventListener("scroll", () => {
             v-if="!filter || type === filter"
             :href="'https://' + url"
             target="_blank"
-            ><div class="cover" :class="'art' + i">
-              <b>0{{ i + 1 }}</b
-              ><ArrowUpRight class="out" />
-              <svg
-                viewBox="0 0 400 160"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-              >
-                <g
-                  :transform="
-                    'rotate(' + [-26, 32, 0, 60, -12, 15, -48][i] + ' 200 80)'
-                  "
-                >
-                  <circle
-                    cx="255"
-                    cy="80"
-                    :r="i % 2 ? 65 : 45"
-                    fill="var(--ball)"
-                  />
-                  <ellipse
-                    v-for="j in 8"
-                    cx="200"
-                    cy="80"
-                    :rx="75 + j * 23"
-                    :ry="(i === 2 ? 70 : 15) + j * 9"
-                    fill="none"
-                    stroke="currentColor"
-                    :stroke-width="j === 4 ? 3 : 1"
-                    :transform="'rotate(' + (i === 2 ? j * 8 : 0) + ' 200 80)'"
-                  />
-                </g></svg
-              ><component class="icon" :is="icon" :size="34" />
-            </div>
+            ><ArrowUpRight class="out" :size="18" /><component
+              class="icon"
+              :is="icon"
+              :size="25"
+            />
             <h3>{{ name }}</h3>
             <p>{{ t[15 + i] }}</p>
             <small>{{ url }}</small></a

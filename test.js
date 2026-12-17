@@ -17,7 +17,7 @@ try {
   for (const width of [1440, 375, 1130]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const lang of Object.keys(locales)) {
-      await page.selectOption("select", lang);
+      await page.selectOption("[aria-label=Language]", lang);
       assert.equal(locales[lang].split("|").length, 23);
       assert.equal(await page.locator(".grid a").count(), 7);
       if (lang === "zh" && process.env.TEMP)
@@ -33,7 +33,7 @@ try {
     }
   }
   for (const [i, option] of tokens.entries()) {
-    await page.locator(".swatches button").nth(i).click();
+    await page.selectOption("[aria-label=VI]", String(i));
     const svg = decodeURIComponent(
       await page.locator("header img").getAttribute("src"),
     );
@@ -41,7 +41,8 @@ try {
     assert(svg.includes(option.colors.primaryOnLight));
   }
   await page.reload();
-  await page.waitForSelector(".swatches button:last-child[aria-pressed=true]");
+  await page.waitForSelector("[aria-label=VI]");
+  assert.equal(await page.inputValue("[aria-label=VI]"), "5");
 
   await page.locator(".filters button").nth(1).click();
   assert.equal(await page.locator(".grid a").count(), 2);
