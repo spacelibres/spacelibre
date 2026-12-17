@@ -24,6 +24,24 @@ try {
       );
       assert.equal(locales[lang].split("|").length, 23);
       assert.equal(await page.locator(".grid a").count(), 7);
+      const links = await page
+        .locator("#sponsor a")
+        .evaluateAll((nodes) => nodes.map((n) => n.href));
+      assert.equal(new Set(links).size, 2);
+      assert(
+        links.every(
+          (url) =>
+            url.startsWith("mailto:37892215@qq.com?subject=") &&
+            !url.includes("undefined"),
+        ),
+      );
+      if (lang === "zh" && process.env.TEMP) {
+        await page.locator('a[href="#sponsor"]').click();
+        await page
+          .locator("#sponsor")
+          .screenshot({ path: process.env.TEMP + "/support" + width + ".png" });
+        await page.locator("header a").first().click();
+      }
       if (lang === "zh" && process.env.TEMP)
         await page.screenshot({
           path: process.env.TEMP + "/sl" + width + ".png",

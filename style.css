@@ -507,3 +507,61 @@ article:target h2 {
     padding: 0 12px;
   }
 }
+#sponsor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+#sponsor p {
+  margin: 18px 0 10px;
+}
+#sponsor bdi {
+  user-select: all;
+  color: var(--primaryOnLight);
+}
+.channels {
+  display: grid;
+  gap: 12px;
+}
+.channels a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.channels a:hover {
+  border-color: var(--primaryOnLight);
+}
+.channels a > svg {
+  color: var(--planetOnLight);
+}
+.channels a + a > svg {
+  color: var(--primaryOnLight);
+}
+.channels small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  margin-inline-start: auto;
+  font:
+    14px Arial,
+    sans-serif;
+}
+@media (max-width: 800px) {
+  #sponsor {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 0;
+  }
+  .channels a {
+    padding: 16px;
+  }
+}

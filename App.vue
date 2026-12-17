@@ -7,6 +7,9 @@ import {
   Globe2,
   ChevronDown,
   Github,
+  Heart,
+  Building2,
+  Mail,
   Satellite,
   Orbit,
   RadioTower,
@@ -105,6 +108,9 @@ watchEffect(() => {
     : "ltr";
   document.title = "spacelibre · " + t.value[5];
 });
+import sponsorship from "./sponsorship";
+const support = computed(() => sponsorship[lang.value].split("|"));
+const email = "37892215@qq.com";
 const git = "https://github.com/spacelibres";
 const projects = [
   ["LEOPNT", "www.leopnt.net", 1, Satellite],
@@ -195,6 +201,7 @@ window.addEventListener("scroll", () => {
             ><a :href="git" target="_blank"
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
+            <a href="#sponsor"><Heart :size="18" />{{ support[0] }}</a>
           </div>
           <div class="swatches">
             <button
@@ -238,6 +245,26 @@ window.addEventListener("scroll", () => {
             <small>{{ url }}</small></a
           ></template
         >
+      </div>
+    </section>
+    <section class="wrap" id="sponsor">
+      <div>
+        <h2>{{ support[0] }}</h2>
+        <p>{{ support[3] }}</p>
+        <bdi>{{ email }}</bdi>
+      </div>
+      <div class="channels">
+        <a
+          v-for="(icon, index) in [Heart, Building2]"
+          :href="
+            'mailto:' +
+            email +
+            '?subject=' +
+            encodeURIComponent('spacelibre · ' + support[index + 1])
+          "
+          ><component :is="icon" :size="24" /><b>{{ support[index + 1] }}</b
+          ><small>{{ support[4] }} <Mail :size="16" /></small
+        ></a>
       </div>
     </section>
     <section class="info">
