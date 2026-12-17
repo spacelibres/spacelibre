@@ -109,20 +109,13 @@ label:focus-within {
   overflow: hidden;
   text-align: center;
 }
-.art {
-  position: absolute;
-  top: auto;
-  width: 100%;
-  height: 100px;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-}
+
 .stage {
   position: relative;
   padding: 80px 0 74px;
 }
-strong, .actions {
+strong,
+.actions {
   justify-content: center;
 }
 strong {
@@ -404,12 +397,7 @@ article:target h2 {
 .grid a {
   border-radius: 12px;
 }
-.hero {
-  background: linear-gradient(
-    white 40%,
-    color-mix(in srgb, var(--surface) 58%, white)
-  );
-}
+
 @media (max-width: 800px) {
   .stage {
     padding: 56px 0 68px;
@@ -417,9 +405,7 @@ article:target h2 {
   .copy p {
     max-width: 96%;
   }
-  .art {
-    height: 50px;
-  }
+
   .bar img {
     width: min(39vw, 165px);
   }
@@ -428,5 +414,96 @@ article:target h2 {
   }
   .bar {
     gap: 7px;
+  }
+}
+.hero {
+  color: var(--card);
+}
+.stage {
+  padding: 82px 0 180px;
+}
+.hero strong {
+  color: var(--surface);
+  letter-spacing: 0.1em;
+}
+.hero i {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.hero span {
+  color: color-mix(in srgb, var(--primary) 48%, white);
+}
+.hero p {
+  color: color-mix(in srgb, var(--surface) 86%, var(--primary));
+}
+.hero .actions a {
+  background: color-mix(in srgb, var(--deep) 52%, transparent);
+  border: 1px solid #ffffff61;
+}
+.hero .actions .primary {
+  background: var(--primaryOnLight);
+  border-color: transparent;
+  color: white;
+}
+.hero .actions a:hover {
+  background: var(--card);
+  color: var(--deep);
+}
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.swatches button {
+  background: var(--tone);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid var(--deep);
+}
+.swatches button[aria-pressed="true"],
+.swatches button:hover {
+  outline: 1px solid white;
+  outline-offset: 2px;
+}
+[dir="rtl"] strong,
+:lang(hi) h1,
+:lang(fa) h1 {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+.grid a:nth-child(3n + 2) .icon {
+  color: var(--planetOnLight);
+}
+.grid a:nth-child(3n) .icon {
+  color: color-mix(in srgb, var(--accent) 48%, var(--ink));
+}
+@media (max-width: 1200px) {
+  .bar {
+    gap: 12px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .stage {
+    padding: 68px 0 124px;
+  }
+  .hero strong {
+    letter-spacing: 0;
+  }
+  .hero h1 {
+    line-height: 1.22;
+  }
+  .bar img {
+    width: min(34vw, 155px);
+  }
+  .bar label:last-of-type {
+    max-width: 40vw;
+  }
+  .actions a {
+    padding: 0 12px;
   }
 }

@@ -14,10 +14,14 @@ try {
   page.setDefaultTimeout(3000);
   page.on("pageerror", console.error);
   await page.goto(server.resolvedUrls.local[0]);
-  for (const width of [1440, 375, 1130]) {
+  for (const width of [1440, 375, 1130, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const lang of Object.keys(locales)) {
       await page.selectOption("[aria-label=Language]", lang);
+      assert.equal(
+        await page.locator("html").getAttribute("dir"),
+        ["ar", "fa", "he"].includes(lang) ? "rtl" : "ltr",
+      );
       assert.equal(locales[lang].split("|").length, 23);
       assert.equal(await page.locator(".grid a").count(), 7);
       if (lang === "zh" && process.env.TEMP)
@@ -33,7 +37,8 @@ try {
     }
   }
   for (const [i, option] of tokens.entries()) {
-    await page.selectOption("[aria-label=VI]", String(i));
+    await page.locator(".swatches button").nth(i).click();
+    assert.equal(await page.inputValue("[aria-label=VI]"), String(i));
     const svg = decodeURIComponent(
       await page.locator("header img").getAttribute("src"),
     );
@@ -48,6 +53,17 @@ try {
   assert.equal(await page.locator(".grid a").count(), 2);
   await page.reload();
   await page.waitForSelector("html[lang=ru]");
+  for (const [locale, expected] of [
+    ["zh-TW", "zh-Hant"],
+    ["fa-IR", "fa"],
+    ["ko-KR", "ko"],
+    ["da-DK", "en"],
+  ]) {
+    const fresh = await browser.newPage({ locale });
+    await fresh.goto(server.resolvedUrls.local[0]);
+    await fresh.waitForSelector('html[lang="' + expected + '"] .swatches');
+    await fresh.close();
+  }
 } finally {
   await browser.close();
   await server.close();

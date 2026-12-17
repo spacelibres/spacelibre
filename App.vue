@@ -1,4 +1,5 @@
 <script setup>
+import Sky from "./Sky.vue";
 import { computed, ref, watchEffect } from "vue";
 import {
   ArrowUpRight,
@@ -43,13 +44,18 @@ import locales from "./locales";
 const lang = ref(
   localStorage.locale in locales
     ? localStorage.locale
-    : navigator.languages.map((x) => x.split("-")[0]).find((x) => locales[x]) ||
-        "en",
+    : navigator.languages
+        .map((x) =>
+          /^zh-(Hant|HK|TW|MO)/i.test(x) ? "zh-Hant" : x.split("-")[0],
+        )
+        .find((x) => locales[x]) || "en",
 );
 const t = computed(() => locales[lang.value].split("|"));
 watchEffect(() => {
   document.documentElement.lang = localStorage.locale = lang.value;
-  document.documentElement.dir = lang.value === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = ["ar", "fa", "he"].includes(lang.value)
+    ? "rtl"
+    : "ltr";
   document.title = "spacelibre · " + t.value[5];
 });
 const git = "https://github.com/spacelibres";
@@ -125,20 +131,7 @@ window.addEventListener("scroll", () => {
   </header>
   <main id="home">
     <section class="hero">
-      <svg
-        class="art"
-        viewBox="0 0 1440 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M-20 94 Q740 100 1460 10"
-          stroke="var(--primary)"
-          stroke-opacity=".22"
-          fill="none"
-        />
-        <circle cx="1170" cy="42" r="4" fill="var(--primary)" />
-      </svg>
+      <Sky />
       <div class="wrap stage">
         <div class="copy">
           <strong><i />{{ t[5] }}</strong>
@@ -152,6 +145,16 @@ window.addEventListener("scroll", () => {
             ><a :href="git" target="_blank"
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
+          </div>
+          <div class="swatches">
+            <button
+              v-for="(item, i) in tokens"
+              :title="item.name"
+              :aria-label="item.name"
+              :aria-pressed="theme === i"
+              @click="theme = i"
+              :style="{ '--tone': item.colors.primary }"
+            ></button>
           </div>
         </div>
       </div>
