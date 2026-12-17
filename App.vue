@@ -41,18 +41,65 @@ watchEffect(() => {
   document.querySelector("link[rel=icon]").href = themed(favicon);
 });
 import locales from "./locales";
-const lang = ref(
-  localStorage.locale in locales
-    ? localStorage.locale
-    : navigator.languages
-        .map((x) =>
-          /^zh-(Hant|HK|TW|MO)/i.test(x) ? "zh-Hant" : x.split("-")[0],
-        )
-        .find((x) => locales[x]) || "en",
+const autoLabels = {
+  zh: "跟随系统",
+  "zh-Hant": "跟隨系統",
+  en: "Use system language",
+  ja: "システム言語",
+  ko: "시스템 언어",
+  it: "Lingua di sistema",
+  nl: "Systeemtaal",
+  pl: "Język systemu",
+  uk: "Мова системи",
+  tr: "Sistem dili",
+  id: "Bahasa sistem",
+  vi: "Ngôn ngữ hệ thống",
+  hi: "सिस्टम की भाषा",
+  fa: "زبان سیستم",
+  he: "שפת המערכת",
+  sv: "Systemspråk",
+  es: "Idioma del sistema",
+  fr: "Langue du système",
+  de: "Systemsprache",
+  ar: "لغة النظام",
+  pt: "Idioma do sistema",
+  ru: "Язык системы",
+};
+function detectLanguage() {
+  const preferences = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
+  for (const tag of preferences) {
+    if (!tag) continue;
+    try {
+      const locale = new Intl.Locale(tag);
+      if (locale.language === "zh")
+        return locale.maximize().script === "Hant" ? "zh-Hant" : "zh";
+      if (Object.prototype.hasOwnProperty.call(locales, locale.language))
+        return locale.language;
+    } catch {
+      continue;
+    }
+  }
+  return "en";
+}
+// The legacy locale key also held automatic results, so it cannot identify a manual choice.
+const saved = localStorage.getItem("languageOverride");
+const preference = ref(
+  Object.prototype.hasOwnProperty.call(locales, saved) ? saved : "auto",
+);
+const detected = ref(detectLanguage());
+window.addEventListener("languagechange", () => {
+  detected.value = detectLanguage();
+});
+const lang = computed(() =>
+  preference.value === "auto" ? detected.value : preference.value,
 );
 const t = computed(() => locales[lang.value].split("|"));
 watchEffect(() => {
-  document.documentElement.lang = localStorage.locale = lang.value;
+  if (preference.value === "auto") localStorage.removeItem("languageOverride");
+  else localStorage.setItem("languageOverride", preference.value);
+  document.documentElement.lang = lang.value;
   document.documentElement.dir = ["ar", "fa", "he"].includes(lang.value)
     ? "rtl"
     : "ltr";
@@ -109,8 +156,11 @@ window.addEventListener("scroll", () => {
       <label
         ><Globe2 :size="18" />{{ t[0] }}<ChevronDown :size="15" /><select
           aria-label="Language"
-          v-model="lang"
+          v-model="preference"
         >
+          <option value="auto">
+            {{ autoLabels[lang] }} · {{ locales[detected].split("|")[0] }}
+          </option>
           <option v-for="(value, key) in locales" :value="key">
             {{ value.split("|")[0] }}
           </option>

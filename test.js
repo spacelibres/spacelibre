@@ -53,6 +53,24 @@ try {
   assert.equal(await page.locator(".grid a").count(), 2);
   await page.reload();
   await page.waitForSelector("html[lang=ru]");
+  const changeLanguages = async (languages) =>
+    page.evaluate((values) => {
+      Object.defineProperty(navigator, "languages", {
+        configurable: true,
+        value: values,
+      });
+      window.dispatchEvent(new Event("languagechange"));
+    }, languages);
+  await changeLanguages(["da-DK", "zh-HK"]);
+  assert.equal(await page.locator("html").getAttribute("lang"), "ru");
+  await page.selectOption("[aria-label=Language]", "auto");
+  await page.waitForSelector('html[lang="zh-Hant"]');
+  await changeLanguages(["he-IL"]);
+  await page.waitForSelector('html[lang="he"][dir="rtl"]');
+  await page.evaluate(() => (localStorage.locale = "ru"));
+  await page.reload();
+  await page.waitForSelector('html[lang="zh"][dir="ltr"] .swatches');
+  assert.equal(await page.inputValue("[aria-label=Language]"), "auto");
   for (const [locale, expected] of [
     ["zh-TW", "zh-Hant"],
     ["fa-IR", "fa"],

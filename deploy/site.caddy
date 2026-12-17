@@ -9,3 +9,7 @@ www.spacelibre.cn {
         file_server
     }
 }
+
+spacelibre.cn {
+    redir https://www.spacelibre.cn{uri} 308
+}
