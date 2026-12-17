@@ -1,0 +1,41 @@
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import locales from "./locales.js";
+import assert from "node:assert/strict";
+const server = await createServer({ server: { host: "127.0.0.1" } });
+await server.listen();
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const page = await browser.newPage({
+    locale: "zh-CN",
+    deviceScaleFactor: 0.5,
+  });
+  page.setDefaultTimeout(3000);
+  page.on("pageerror", console.error);
+  await page.goto(server.resolvedUrls.local[0]);
+  for (const width of [1440, 375, 1130]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of Object.keys(locales)) {
+      await page.selectOption("select", lang);
+      assert.equal(locales[lang].split("|").length, 23);
+      assert.equal(await page.locator(".grid a").count(), 7);
+      if (lang === "zh" && process.env.TEMP)
+        await page.screenshot({
+          path: process.env.TEMP + "/sl" + width + ".png",
+        });
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        lang + width,
+      );
+    }
+  }
+  await page.locator(".filters button").nth(1).click();
+  assert.equal(await page.locator(".grid a").count(), 2);
+  await page.reload();
+  await page.waitForSelector("html[lang=ru]");
+} finally {
+  await browser.close();
+  await server.close();
+}

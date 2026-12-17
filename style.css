@@ -1,0 +1,409 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 80px;
+}
+body,
+button,
+select {
+  font:
+    16px Arial,
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+}
+.wrap {
+  width: min(86%, 1240px);
+  margin: auto;
+}
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #122a4414;
+}
+.bar,
+nav,
+label,
+.github,
+.actions,
+.actions a,
+.row,
+.filters,
+footer,
+strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  height: 80px;
+  gap: 26px;
+}
+img {
+  display: block;
+  width: 221px;
+  margin-inline-start: -8px;
+}
+nav {
+  margin: auto;
+  gap: clamp(20px, 3vw, 50px);
+}
+nav a {
+  line-height: 78px;
+  border-bottom: 3px solid transparent;
+}
+nav a.active {
+  border-color: var(--primary);
+}
+nav a:hover,
+.active,
+.info a,
+.filters button:hover {
+  color: var(--primaryOnLight);
+}
+label {
+  position: relative;
+  gap: 6px;
+  font-size: 14px;
+}
+select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+label:focus-within {
+  outline: 2px solid var(--primary);
+}
+.github,
+.actions a {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-weight: bold;
+}
+.github {
+  font-size: 14px;
+}
+.menu {
+  display: none;
+}
+.hero {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 50%, #007bff17, transparent 55%),
+    linear-gradient(115deg, white, #eff7ff);
+  border-bottom: 1px solid #007bff20;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: clamp(550px, 43vw, 650px);
+  padding-block: 64px;
+}
+.copy {
+  width: 49%;
+  z-index: 1;
+}
+strong {
+  color: var(--primaryOnLight);
+  font-size: 14px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--secondary);
+  box-shadow: 0 0 0 5px #ff373315;
+  margin-inline-start: 5px;
+}
+h1 {
+  font-size: clamp(44px, 5.4vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin: 26px 0 20px;
+  text-wrap: balance;
+}
+span {
+  display: block;
+  color: var(--primaryOnLight);
+}
+:lang(zh) h1,
+:lang(ja) h1 {
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  font-size: clamp(58px, 5.8vw, 88px);
+}
+:lang(ru) h1 {
+  font-size: 4vw;
+}
+:lang(ar) h1 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+p {
+  color: #475e76;
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+.copy p {
+  max-width: 510px;
+  font-size: 18px;
+}
+.actions {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.actions a {
+  padding: 0 24px;
+  height: 50px;
+}
+.actions .primary {
+  background: var(--primaryOnLight);
+  color: white;
+  border: none;
+  box-shadow: 0 5px 16px #007bff22;
+}
+.actions a:hover,
+.github:hover {
+  border-color: var(--primary);
+  filter: brightness(0.94);
+}
+.art {
+  position: absolute;
+  inset-inline-end: -8%;
+  width: 65%;
+  aspect-ratio: 4/3;
+  pointer-events: none;
+}
+.art svg {
+  position: absolute;
+  inset: 0;
+}
+.art canvas {
+  position: absolute;
+  width: 54%;
+  left: 23%;
+  top: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 29%, white, #e5f4ff 55%, #99ccff);
+  box-shadow:
+    inset -8px -12px 35px #007bff42,
+    inset 1px 1px 6px white,
+    0 0 0 1px #007bff55,
+    0 15px 60px #007bff28;
+}
+#projects {
+  padding: 54px 0 80px;
+}
+.row,
+footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: 34px;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+sup {
+  font:
+    16px Consolas,
+    monospace;
+  color: var(--primaryOnLight);
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.filters button {
+  font-size: 15px;
+  padding: 9px 16px;
+  border-radius: 22px;
+}
+.filters [aria-pressed="true"] {
+  background: #007bff12;
+  color: var(--primaryOnLight);
+  font-weight: bold;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 30px;
+}
+.grid a {
+  border: 1px solid #dde6ef;
+  border-radius: 16px;
+  padding: 26px;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.grid a:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 30px #122a4410;
+}
+.out {
+  position: absolute;
+  inset-inline-end: 24px;
+  color: var(--muted);
+}
+.icon {
+  color: var(--primaryOnLight);
+  background: #007bff10;
+  border-radius: 13px;
+  padding: 11px;
+  box-sizing: content-box;
+}
+h3 {
+  font-size: 24px;
+  margin: 20px 0 10px;
+}
+small {
+  margin-top: auto;
+  color: var(--primaryOnLight);
+  font:
+    14px Consolas,
+    monospace;
+}
+.info {
+  background: var(--surface);
+  padding: 64px 0;
+}
+.info .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+}
+.info p {
+  margin: 22px 0;
+}
+footer {
+  height: 120px;
+  font-size: 14px;
+}
+@media (max-width: 1120px) {
+  nav,
+  .github {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+  label {
+    margin-inline-start: auto;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    background: white;
+    left: 0;
+    width: 100%;
+    padding: 12px 7%;
+    gap: 0;
+  }
+  nav a {
+    line-height: 46px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .actions a {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 800px) {
+  .bar {
+    height: 66px;
+    gap: 8px;
+  }
+  img {
+    width: 165px;
+  }
+  .stage {
+    display: block;
+    padding: 48px 0 0;
+  }
+  .copy {
+    width: 100%;
+  }
+  .art {
+    position: relative;
+    width: 115%;
+    margin: -2% -7.5% 0;
+    inset: auto;
+  }
+  .grid,
+  .info .wrap {
+    grid-template-columns: 1fr;
+  }
+  .copy p {
+    font-size: 16px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions a {
+    font-size: 14px;
+    height: 46px;
+  }
+  h1,
+  :lang(ru) h1 {
+    font-size: 10vw;
+  }
+  :lang(zh) h1,
+  :lang(ja) h1 {
+    font-size: 13vw;
+  }
+  h2 {
+    font-size: 27px;
+  }
+  .filters button {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .row {
+    gap: 18px;
+  }
+  #projects {
+    padding-top: 36px;
+  }
+  .wrap {
+    width: 90%;
+  }
+  strong {
+    font-size: 12px;
+  }
+  .bar img {
+    width: clamp(123px, 41vw, 168px);
+  }
+  label {
+    font-size: 13px;
+  }
+}
+article:target h2 {
+  color: var(--primaryOnLight);
+}
