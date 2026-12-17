@@ -16,7 +16,29 @@ import {
   Menu,
   X,
 } from "lucide-vue-next";
-import Globe from "./Globe.vue";
+import OrbitArt from "./OrbitArt.vue";
+import tokens from "./palette-tokens.json";
+import mark from "./horizontal.svg?raw";
+import favicon from "./icon.svg?raw";
+const theme = ref(Number(localStorage.palette) || 0);
+const colors = computed(() => tokens[theme.value].colors);
+function themed(svg) {
+  return (
+    "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(
+      svg
+        .replaceAll("#E00400", colors.value.planetOnLight)
+        .replaceAll("#006CE0", colors.value.primaryOnLight)
+        .replaceAll("#122A44", colors.value.ink),
+    )
+  );
+}
+watchEffect(() => {
+  localStorage.palette = theme.value;
+  for (const [key, value] of Object.entries(colors.value))
+    document.documentElement.style.setProperty("--" + key, value);
+  document.querySelector("link[rel=icon]").href = themed(favicon);
+});
 import locales from "./locales";
 const lang = ref(
   localStorage.locale in locales
@@ -61,7 +83,7 @@ window.addEventListener("scroll", () => {
 <template>
   <header>
     <div class="wrap bar">
-      <a href="#home"><img src="/horizontal.svg" alt="spacelibre" /></a>
+      <a href="#home"><img :src="themed(mark)" alt="spacelibre" /></a>
       <nav :class="{ open: menu }">
         <a
           v-for="(id, i) in ids"
@@ -96,6 +118,7 @@ window.addEventListener("scroll", () => {
   </header>
   <main id="home">
     <section class="hero">
+      <OrbitArt />
       <div class="wrap stage">
         <div class="copy">
           <strong><i />{{ t[5] }}</strong>
@@ -110,8 +133,17 @@ window.addEventListener("scroll", () => {
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
           </div>
+          <div class="swatches">
+            <button
+              v-for="(option, i) in tokens"
+              :title="option.name"
+              :aria-label="option.name"
+              :aria-pressed="theme === i"
+              @click="theme = i"
+              :style="{ '--swatch': option.colors.primary }"
+            ></button>
+          </div>
         </div>
-        <Globe />
       </div>
     </section>
     <section class="wrap" id="projects">
@@ -133,11 +165,39 @@ window.addEventListener("scroll", () => {
             v-if="!filter || type === filter"
             :href="'https://' + url"
             target="_blank"
-            ><ArrowUpRight class="out" /><component
-              class="icon"
-              :is="icon"
-              :size="30"
-            />
+            ><div class="cover" :class="'art' + i">
+              <b>0{{ i + 1 }}</b
+              ><ArrowUpRight class="out" />
+              <svg
+                viewBox="0 0 400 160"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+              >
+                <g
+                  :transform="
+                    'rotate(' + [-26, 32, 0, 60, -12, 15, -48][i] + ' 200 80)'
+                  "
+                >
+                  <circle
+                    cx="255"
+                    cy="80"
+                    :r="i % 2 ? 65 : 45"
+                    fill="var(--ball)"
+                  />
+                  <ellipse
+                    v-for="j in 8"
+                    cx="200"
+                    cy="80"
+                    :rx="75 + j * 23"
+                    :ry="(i === 2 ? 70 : 15) + j * 9"
+                    fill="none"
+                    stroke="currentColor"
+                    :stroke-width="j === 4 ? 3 : 1"
+                    :transform="'rotate(' + (i === 2 ? j * 8 : 0) + ' 200 80)'"
+                  />
+                </g></svg
+              ><component class="icon" :is="icon" :size="34" />
+            </div>
             <h3>{{ name }}</h3>
             <p>{{ t[15 + i] }}</p>
             <small>{{ url }}</small></a
@@ -161,6 +221,6 @@ window.addEventListener("scroll", () => {
     </section>
   </main>
   <footer class="wrap">
-    <img src="/horizontal.svg" alt="spacelibre" />© 2026 spacelibre
+    <img :src="themed(mark)" alt="spacelibre" />© 2026 spacelibre
   </footer>
 </template>

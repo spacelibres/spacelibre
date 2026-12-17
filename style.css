@@ -30,7 +30,7 @@ button {
   margin: auto;
 }
 header {
-  background: white;
+  background: var(--card);
   position: sticky;
   top: 0;
   z-index: 5;
@@ -95,7 +95,7 @@ label:focus-within {
   padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: white;
+  background: var(--card);
   font-weight: bold;
 }
 .github {
@@ -105,112 +105,191 @@ label:focus-within {
   display: none;
 }
 .hero {
+  position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 78% 50%, #007bff17, transparent 55%),
-    linear-gradient(115deg, white, #eff7ff);
-  border-bottom: 1px solid #007bff20;
+  background: var(--surface);
+  text-align: center;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .stage {
-  display: flex;
-  align-items: center;
   position: relative;
-  min-height: clamp(550px, 43vw, 650px);
-  padding-block: 64px;
+  padding: 80px 0 74px;
 }
-.copy {
-  width: 49%;
-  z-index: 1;
+strong,
+.actions,
+.swatches {
+  justify-content: center;
 }
 strong {
-  color: var(--primaryOnLight);
   font-size: 14px;
-  letter-spacing: 1.3px;
   text-transform: uppercase;
+  letter-spacing: 0.09em;
 }
 i {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--secondary);
-  box-shadow: 0 0 0 5px #ff373315;
-  margin-inline-start: 5px;
 }
 h1 {
-  font-size: clamp(44px, 5.4vw, 82px);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  margin: 26px 0 20px;
-  text-wrap: balance;
+  font-size: min(4.7vw, 96px);
+  letter-spacing: -0.05em;
+  margin: 26px 0 22px;
+  line-height: 1.12;
 }
 span {
-  display: block;
   color: var(--primaryOnLight);
+  margin-inline-start: 0.22em;
 }
 :lang(zh) h1,
 :lang(ja) h1 {
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  font-size: clamp(58px, 5.8vw, 88px);
+  font-size: min(6.7vw, 114px);
+  letter-spacing: -0.04em;
+}
+:lang(ar) h1 {
+  letter-spacing: 0;
 }
 :lang(ru) h1 {
   font-size: 4vw;
 }
-:lang(ar) h1 {
-  line-height: 1.35;
-  letter-spacing: 0;
-}
 p {
-  color: #475e76;
   line-height: 1.8;
-  margin: 0 0 30px;
+  color: color-mix(in srgb, var(--ink) 75%, var(--muted));
+  margin: 0 0 26px;
 }
 .copy p {
-  max-width: 510px;
+  max-width: min(590px, 47vw);
+  margin: 0 auto 28px;
   font-size: 18px;
+  text-wrap: balance;
 }
 .actions {
-  gap: 16px;
   flex-wrap: wrap;
 }
 .actions a {
-  padding: 0 24px;
   height: 50px;
+  padding: 0 24px;
+  border-radius: 99px;
 }
 .actions .primary {
-  background: var(--primaryOnLight);
-  color: white;
+  background: var(--deep);
   border: none;
-  box-shadow: 0 5px 16px #007bff22;
+  color: var(--card);
 }
 .actions a:hover,
 .github:hover {
-  border-color: var(--primary);
-  filter: brightness(0.94);
+  background: var(--primaryOnLight);
+  color: var(--card);
 }
-.art {
+.swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 30px;
+}
+.swatches button {
+  width: 28px;
+  height: 28px;
+  background: var(--swatch);
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+}
+.swatches button[aria-pressed="true"],
+.swatches button:hover {
+  outline: 1.5px solid var(--ink);
+}
+.grid a {
+  overflow: hidden;
+  min-width: 0;
+  background: var(--card);
+}
+.cover {
+  margin: -26px -26px 0;
+  position: relative;
+  background: var(--ground, var(--deep));
+  color: var(--lines, var(--primary));
+  --ball: var(--accent);
+  overflow: hidden;
+}
+.art1,
+.art5 {
+  --ground: var(--primary);
+  --lines: var(--card);
+  --ball: var(--secondary);
+}
+.art2,
+.art3 {
+  --ground: var(--accent);
+  --lines: var(--deep);
+  --ball: var(--primary);
+}
+.art4 {
+  --ball: var(--secondary);
+  --lines: var(--accent);
+}
+.cover > svg:not(.icon, .out) {
+  display: block;
+  width: 100%;
+  height: 160px;
+  transition: transform 0.35s;
+}
+.grid a:hover .cover > svg:not(.icon, .out) {
+  transform: scale(1.06);
+}
+.out,
+.cover b {
   position: absolute;
-  inset-inline-end: -8%;
-  width: 65%;
-  aspect-ratio: 4/3;
-  pointer-events: none;
+  top: 14px;
+  color: var(--ink);
+  background: var(--card);
+  padding: 6px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  z-index: 1;
 }
-.art svg {
+.out {
+  inset-inline-end: 14px;
+}
+.cover b {
+  inset-inline-start: 14px;
+  font:
+    14px/20px Consolas,
+    monospace;
+  text-align: center;
+}
+.icon {
   position: absolute;
   inset: 0;
-}
-.art canvas {
-  position: absolute;
-  width: 54%;
-  left: 23%;
-  top: 14%;
+  margin: auto;
+  background: var(--card);
+  color: var(--ink);
+  padding: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 29%, white, #e5f4ff 55%, #99ccff);
-  box-shadow:
-    inset -8px -12px 35px #007bff42,
-    inset 1px 1px 6px white,
-    0 0 0 1px #007bff55,
-    0 15px 60px #007bff28;
+  box-sizing: content-box;
+}
+@media (max-width: 800px) {
+  .copy p {
+    max-width: 78%;
+    font-size: 15px;
+  }
+  strong {
+    font-size: 11px;
+    max-width: 78%;
+    margin: auto;
+  }
+  span {
+    display: block;
+    margin: 0;
+  }
+  .swatches {
+    margin-top: 22px;
+  }
 }
 #projects {
   padding: 54px 0 80px;
@@ -241,7 +320,7 @@ sup {
   border-radius: 22px;
 }
 .filters [aria-pressed="true"] {
-  background: #007bff12;
+  background: var(--surface);
   color: var(--primaryOnLight);
   font-weight: bold;
 }
@@ -252,7 +331,7 @@ sup {
   margin-top: 30px;
 }
 .grid a {
-  border: 1px solid #dde6ef;
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 26px;
   transition: 0.2s;
@@ -264,18 +343,6 @@ sup {
   transform: translateY(-4px);
   border-color: var(--primary);
   box-shadow: 0 10px 30px #122a4410;
-}
-.out {
-  position: absolute;
-  inset-inline-end: 24px;
-  color: var(--muted);
-}
-.icon {
-  color: var(--primaryOnLight);
-  background: #007bff10;
-  border-radius: 13px;
-  padding: 11px;
-  box-sizing: content-box;
 }
 h3 {
   font-size: 24px;
@@ -319,7 +386,7 @@ footer {
     display: grid;
     position: absolute;
     top: 100%;
-    background: white;
+    background: var(--card);
     left: 0;
     width: 100%;
     padding: 12px 7%;
@@ -342,19 +409,6 @@ footer {
   }
   img {
     width: 165px;
-  }
-  .stage {
-    display: block;
-    padding: 48px 0 0;
-  }
-  .copy {
-    width: 100%;
-  }
-  .art {
-    position: relative;
-    width: 115%;
-    margin: -2% -7.5% 0;
-    inset: auto;
   }
   .grid,
   .info .wrap {
@@ -406,4 +460,44 @@ footer {
 }
 article:target h2 {
   color: var(--primaryOnLight);
+}
+.edge {
+  display: none;
+}
+@media (max-width: 800px) {
+  .art {
+    display: none;
+  }
+  .edge {
+    display: block;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    max-height: 120px;
+  }
+  .top {
+    top: 0;
+  }
+  .bottom {
+    bottom: 0;
+  }
+  .stage {
+    padding: 100px 0 114px;
+  }
+  .copy p {
+    max-width: 95%;
+  }
+  strong {
+    max-width: 90%;
+  }
+}
+@media (min-width: 801px) {
+  h1 {
+    max-width: 62vw;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  :lang(ru) h1 {
+    font-size: 3.6vw;
+  }
 }

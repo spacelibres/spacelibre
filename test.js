@@ -1,3 +1,4 @@
+import tokens from "./palette-tokens.json" with { type: "json" };
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import locales from "./locales.js";
@@ -31,6 +32,17 @@ try {
       );
     }
   }
+  for (const [i, option] of tokens.entries()) {
+    await page.locator(".swatches button").nth(i).click();
+    const svg = decodeURIComponent(
+      await page.locator("header img").getAttribute("src"),
+    );
+    assert(svg.includes(option.colors.planetOnLight));
+    assert(svg.includes(option.colors.primaryOnLight));
+  }
+  await page.reload();
+  await page.waitForSelector(".swatches button:last-child[aria-pressed=true]");
+
   await page.locator(".filters button").nth(1).click();
   assert.equal(await page.locator(".grid a").count(), 2);
   await page.reload();
