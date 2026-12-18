@@ -1,3 +1,4 @@
+import roadmap from "./roadmap.json" with { type: "json" };
 import { guide, focus } from "./mission.js";
 import tokens from "./palette-tokens.json" with { type: "json" };
 import { chromium } from "playwright";
@@ -23,6 +24,9 @@ try {
         await page.locator("html").getAttribute("dir"),
         ["ar", "fa", "he"].includes(lang) ? "rtl" : "ltr",
       );
+      assert.equal(await page.locator("#roadmap details").count(), 10);
+      assert.equal(roadmap[lang].length, 45);
+      assert(roadmap[lang].every((s) => s.trim()));
       assert.equal(guide[lang].length, 37);
       assert(guide[lang].every((x) => x.trim().length));
       assert.equal(

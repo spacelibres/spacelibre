@@ -1,4 +1,6 @@
 <script setup>
+import roadmap from "./roadmap.json";
+import Roadmap from "./Roadmap.vue";
 import { computed, ref } from "vue";
 import { guide } from "./mission";
 import { twoline2satrec, sgp4 } from "satellite.js";
@@ -42,7 +44,10 @@ function run() {
 </script>
 <template>
   <section class="wrap mission" id="satellites">
-    <h2>{{ m[24] }}</h2>
+    <div class="row">
+      <h2>{{ m[24] }}</h2>
+      <a href="#roadmap">{{ roadmap[lang][0] }} ↓</a>
+    </div>
     <p class="lead">{{ m[25] }}</p>
     <div class="steps why">
       <article v-for="i in [26, 28, 30]" :key="i">
@@ -62,6 +67,7 @@ function run() {
           >NASA / STF-1 · {{ m[19] }} ↗</a
         >
       </div>
+      <Roadmap :lang="lang" />
       <h3>{{ m[21] }}</h3>
       <p>{{ m[18] }}</p>
       <div class="steps">
