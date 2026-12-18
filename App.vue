@@ -18,6 +18,7 @@ import {
   RadioTower,
   Earth,
   Sun,
+  Telescope,
   Compass,
   Palette,
   Menu,
@@ -121,6 +122,7 @@ const projects = [
   ["LeoSOP", "www.leosop.com", 1, RadioTower],
   ["God’s Eye", "godseye.spacelibre.cn", 2, Earth],
   ["Solar System", "solarsystem.spacelibre.cn", 2, Sun],
+  ["SpaceEyes", "www.spaceeyes.cn", 2, Telescope],
   ["GeoCalc", "geocalc.stkcraft.com", 3, Compass],
   ["spacelibre VI", "vi.spacelibre.cn", 3, Palette],
 ];
@@ -222,7 +224,9 @@ window.addEventListener("scroll", () => {
     <Mission :lang="lang" />
     <section class="wrap" id="projects">
       <div class="row">
-        <h2>{{ t[10] }} <sup>07</sup></h2>
+        <h2>
+          {{ t[10] }} <sup>{{ String(projects.length).padStart(2, "0") }}</sup>
+        </h2>
         <div class="filters">
           <button
             v-for="(name, i) in t.slice(11, 15)"

@@ -44,8 +44,14 @@ try {
           .then((x) => x.trim()),
         focus[lang],
       );
-      assert.equal(locales[lang].split("|").length, 23);
-      assert.equal(await page.locator(".grid a").count(), 7);
+      assert.equal(locales[lang].split("|").length, 24);
+      assert.equal(await page.locator(".grid a").count(), 8);
+      assert(
+        await page
+          .locator('.grid a[href="https://www.spaceeyes.cn"] p')
+          .innerText(),
+      );
+      assert(guide[lang][32].includes("SpaceEyes"));
       assert.equal(await page.locator(".steps a").count(), 5);
       await page.locator(".lab button").click();
       assert.equal(await page.locator("output code").count(), 4);
@@ -98,6 +104,11 @@ try {
   await page.waitForSelector("[aria-label=VI]");
   assert.equal(await page.inputValue("[aria-label=VI]"), "5");
 
+  await page.locator(".filters button").nth(2).click();
+  assert.equal(await page.locator(".grid a").count(), 4);
+  assert(
+    await page.locator('.grid a[href="https://www.spaceeyes.cn"]').isVisible(),
+  );
   await page.locator(".filters button").nth(1).click();
   assert.equal(await page.locator(".grid a").count(), 2);
   await page.reload();

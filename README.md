@@ -5,7 +5,7 @@
 ## 提交规范
 首次克隆后运行 git config core.hooksPath .githooks 启用提交检查。
 初始基线为 0.0.0。每次提交运行 npm version patch --no-git-tag-version，在 CHANGELOG.md 顶部补充对应版本，运行测试和构建后提交。禁止跳号、重用版本或修改主次版本。
-新增语言时在 locales.js 按现有顺序添加 23 项，必要时扩展 App.vue 的文字方向判断。未匹配的浏览器语言回退到英语。
+新增语言时在 locales.js 按现有顺序添加 24 项，必要时扩展 App.vue 的文字方向判断。未匹配的浏览器语言回退到英语。
 
 ## 来源
 标志与色板来自 https://github.com/spacelibres/vi 的 Electric Orbit 浅色方案。全站支持 VI 六套官方预设，配色保存在当前浏览器。
@@ -27,3 +27,4 @@ https://www.spacelibre.cn/hooks/github 接收 GitHub push 事件。独立的 slh
 - 用任务场景串联现有工具、行业用途和复现实验，明确哪些已经运行、哪些仍是计划，以及硬件试验的边界。
 - 说清学生、研究者、企业和赞助人能贡献什么，以及哪些成果将公开。
 - 全站只使用顶部语言选择和自动识别。新增正文、实验、按钮与结果同步覆盖全部语言。
+
