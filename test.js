@@ -24,6 +24,15 @@ try {
       );
       assert.equal(locales[lang].split("|").length, 23);
       assert.equal(await page.locator(".grid a").count(), 7);
+      assert.equal(await page.locator(".steps a").count(), 5);
+      await page.locator(".lab button").click();
+      assert.equal(await page.locator("output code").count(), 4);
+      for (const line of await page.locator("output code").allTextContents())
+        assert(Number(line.split("=")[1].trim().split(" ")[0]) < 0.001);
+      if (lang === "zh" && process.env.TEMP)
+        await page
+          .locator("#satellites")
+          .screenshot({ path: process.env.TEMP + "/mission" + width + ".png" });
       const links = await page
         .locator("#sponsor a")
         .evaluateAll((nodes) => nodes.map((n) => n.href));

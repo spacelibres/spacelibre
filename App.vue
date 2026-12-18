@@ -1,4 +1,7 @@
 <script setup>
+import Mission from "./Mission.vue";
+import { focus } from "./mission";
+const missionCopy = computed(() => focus[lang.value].split("|"));
 import Sky from "./Sky.vue";
 import { computed, ref, watchEffect } from "vue";
 import {
@@ -106,7 +109,7 @@ watchEffect(() => {
   document.documentElement.dir = ["ar", "fa", "he"].includes(lang.value)
     ? "rtl"
     : "ltr";
-  document.title = "spacelibre · " + t.value[5];
+  document.title = "spacelibre · " + missionCopy.value[0] + " · " + t.value[5];
 });
 import sponsorship from "./sponsorship";
 const support = computed(() => sponsorship[lang.value].split("|"));
@@ -194,10 +197,10 @@ window.addEventListener("scroll", () => {
           <h1>
             {{ t[6] }}<span>{{ t[7] }}</span>
           </h1>
-          <p>{{ t[8] }}</p>
+          <p>{{ missionCopy[1] }}</p>
           <div class="actions">
-            <a class="primary" href="#projects"
-              >{{ t[9] }}<ArrowRight :size="19" /></a
+            <a class="primary" href="#satellites"
+              >{{ missionCopy[0] }}<ArrowRight :size="19" /></a
             ><a :href="git" target="_blank"
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
@@ -216,6 +219,7 @@ window.addEventListener("scroll", () => {
         </div>
       </div>
     </section>
+    <Mission :lang="lang" />
     <section class="wrap" id="projects">
       <div class="row">
         <h2>{{ t[10] }} <sup>07</sup></h2>
@@ -272,6 +276,7 @@ window.addEventListener("scroll", () => {
         <article id="about">
           <h2>{{ t[3] }}</h2>
           <p>{{ t[8] }}</p>
+          <p v-if="missionCopy[2]">{{ missionCopy[2] }}</p>
           <a href="https://vi.spacelibre.cn">spacelibre VI ↗</a>
         </article>
         <article id="join">

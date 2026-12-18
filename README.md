@@ -16,3 +16,7 @@ https://www.spacelibre.cn/hooks/github 接收 GitHub push 事件。独立的 slh
 
 在 VPS 使用 journalctl -u spacelibre-build 查看日志，构建失败时可用 systemctl start spacelibre-build 重试。回滚请将 /srv/spacelibre/current 软链接原子切换至上一个 release 目录，同时修复 main，避免下一次推送覆盖回滚。deploy 下的服务配置由管理员单独安装，业务推送不会替换 /opt/spacelibre 下的部署脚本、systemd 单元或 Caddy 配置。维护 LEOPNT 别名时请勿重新加入 www.spacelibre.cn。
 
+
+## 开源卫星专题
+访问 /#satellites。22 种界面语言均有入口，技术正文目前使用简体中文、繁体中文与英文。
+在独立 Python 环境运行 python -m pip install sgp4==2.25 和 python reference.py 重新生成 orbit.json。来源为 ESA dSGP4 测试集固定提交中的公开历史 TLE，来源链接见 JSON。npm test 使用 satellite.js 重算历元后 0、30、60、90 分钟的 TEME 位置，检查三维差值小于 0.001 米。该阈值仅用于软件回归。没有执行上游 dSGP4、NOS3 或星上软件。
