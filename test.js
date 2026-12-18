@@ -1,3 +1,4 @@
+import { guide, focus } from "./mission.js";
 import tokens from "./palette-tokens.json" with { type: "json" };
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -21,6 +22,23 @@ try {
       assert.equal(
         await page.locator("html").getAttribute("dir"),
         ["ar", "fa", "he"].includes(lang) ? "rtl" : "ltr",
+      );
+      assert.equal(guide[lang].length, 37);
+      assert(guide[lang].every((x) => x.trim().length));
+      assert.equal(
+        await page.locator(".mission h2").innerText(),
+        guide[lang][24],
+      );
+      assert.equal(
+        await page.locator(".mission select,.mission .tabs").count(),
+        0,
+      );
+      assert.equal(
+        await page
+          .locator('a[href="#satellites"]')
+          .innerText()
+          .then((x) => x.trim()),
+        focus[lang],
       );
       assert.equal(locales[lang].split("|").length, 23);
       assert.equal(await page.locator(".grid a").count(), 7);

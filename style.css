@@ -565,3 +565,10 @@ article:target h2 {
     padding: 16px;
   }
 }
+.project-intro {
+  margin: 20px 0;
+  max-width: 85ch;
+}
+#sponsor p + p {
+  margin-top: 8px;
+}

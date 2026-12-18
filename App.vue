@@ -1,7 +1,7 @@
 <script setup>
 import Mission from "./Mission.vue";
-import { focus } from "./mission";
-const missionCopy = computed(() => focus[lang.value].split("|"));
+import { focus, guide } from "./mission";
+const missionCopy = computed(() => guide[lang.value]);
 import Sky from "./Sky.vue";
 import { computed, ref, watchEffect } from "vue";
 import {
@@ -109,7 +109,7 @@ watchEffect(() => {
   document.documentElement.dir = ["ar", "fa", "he"].includes(lang.value)
     ? "rtl"
     : "ltr";
-  document.title = "spacelibre · " + missionCopy.value[0] + " · " + t.value[5];
+  document.title = "spacelibre · " + focus[lang.value] + " · " + t.value[5];
 });
 import sponsorship from "./sponsorship";
 const support = computed(() => sponsorship[lang.value].split("|"));
@@ -197,10 +197,10 @@ window.addEventListener("scroll", () => {
           <h1>
             {{ t[6] }}<span>{{ t[7] }}</span>
           </h1>
-          <p>{{ missionCopy[1] }}</p>
+          <p>{{ missionCopy[36] }}</p>
           <div class="actions">
             <a class="primary" href="#satellites"
-              >{{ missionCopy[0] }}<ArrowRight :size="19" /></a
+              >{{ focus[lang] }}<ArrowRight :size="19" /></a
             ><a :href="git" target="_blank"
               ><Github :size="20" />GitHub<ArrowUpRight :size="16"
             /></a>
@@ -233,6 +233,7 @@ window.addEventListener("scroll", () => {
           </button>
         </div>
       </div>
+      <p class="project-intro">{{ missionCopy[32] }}</p>
       <div class="grid">
         <template v-for="([name, url, type, icon], i) in projects"
           ><a
@@ -254,6 +255,7 @@ window.addEventListener("scroll", () => {
     <section class="wrap" id="sponsor">
       <div>
         <h2>{{ support[0] }}</h2>
+        <p>{{ missionCopy[33] }}</p>
         <p>{{ support[3] }}</p>
         <bdi>{{ email }}</bdi>
       </div>
@@ -276,12 +278,12 @@ window.addEventListener("scroll", () => {
         <article id="about">
           <h2>{{ t[3] }}</h2>
           <p>{{ t[8] }}</p>
-          <p v-if="missionCopy[2]">{{ missionCopy[2] }}</p>
+          <p>{{ missionCopy[35] }}</p>
           <a href="https://vi.spacelibre.cn">spacelibre VI ↗</a>
         </article>
         <article id="join">
           <h2>{{ t[4] }}</h2>
-          <p>{{ t[22] }}</p>
+          <p>{{ missionCopy[34] }}</p>
           <a :href="git + '?tab=repositories'">GitHub ↗</a>
         </article>
       </div>

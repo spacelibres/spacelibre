@@ -1,8 +1,8 @@
 export default {
-  zh: "赞助我们|个人赞助|企业赞助|你的支持能帮助我们维护开源项目、运行服务器和完善多语言文档。请选择赞助身份，通过邮件告诉我们你想支持的项目和方式。|邮件联系",
+  zh: "赞助我们|个人赞助|企业赞助|请选择赞助身份，通过邮件告诉我们你想支持的项目和方式。|邮件联系",
   "zh-Hant":
-    "贊助我們|個人贊助|企業贊助|協助我們維護開源專案、營運伺服器及完善多語文件。請來信說明想支持的專案和方式。|寄送郵件",
-  en: "Sponsor us|Individual sponsorship|Corporate sponsorship|Help maintain open source projects, run servers and translate documentation. Email us with the project you’d like to support and how you’d like to help.|Contact by email",
+    "贊助我們|個人贊助|企業贊助|請來信說明想支持的專案和方式。|寄送郵件",
+  en: "Sponsor us|Individual sponsorship|Corporate sponsorship|Email us with the project you’d like to support and how you’d like to help.|Contact by email",
   ja: "支援する|個人スポンサー|法人スポンサー|開発、サーバー運用、文書の翻訳を支援できます。ご希望のプロジェクトと支援方法をメールでお知らせください。|メールで相談",
   ko: "후원하기|개인 후원|기업 후원|프로젝트 유지 관리, 서버 운영 및 문서 번역을 지원해 주세요. 원하는 프로젝트와 후원 방법을 이메일로 알려 주세요.|이메일 문의",
   es: "Patrocinar|Patrocinio individual|Patrocinio empresarial|Ayúdanos a mantener proyectos, operar servidores y traducir documentación. Indica por correo qué proyecto quieres apoyar y cómo.|Enviar correo",
@@ -23,3 +23,4 @@ export default {
   he: "תמכו בנו|תמיכה אישית|תמיכה עסקית|עזרו בתחזוקת מיזמים, הפעלת שרתים ותרגום תיעוד. כתבו לנו באיזה מיזם תרצו לתמוך וכיצד.|שליחת דוא״ל",
   sv: "Stöd oss|Privat stöd|Företagsstöd|Hjälp oss att underhålla projekt, driva servrar och översätta dokumentation. Mejla vilket projekt du vill stödja och hur.|Skicka e-post",
 };
+

@@ -1,17 +1,11 @@
 <script setup>
-import { computed, ref, watch } from "vue";
-import { guide, focus } from "./mission";
+import { computed, ref } from "vue";
+import { guide } from "./mission";
 import { twoline2satrec, sgp4 } from "satellite.js";
 import data from "./orbit.json?raw";
 const sample = JSON.parse(data);
 const props = defineProps({ lang: String });
-const language = ref("en");
-watch(
-  () => props.lang,
-  (l) => (language.value = guide[l] ? l : "en"),
-  { immediate: true },
-);
-const m = computed(() => guide[language.value]);
+const m = computed(() => guide[props.lang]);
 const groups = [
   [["ESA · dSGP4", "esa/dSGP4", "GPL-3.0"]],
   [
@@ -48,23 +42,15 @@ function run() {
 </script>
 <template>
   <section class="wrap mission" id="satellites">
-    <div class="row">
-      <h2>{{ focus[lang].split("|")[0] }}</h2>
-      <div class="tabs">
-        <button
-          v-for="(label, key) in {
-            zh: '简体中文',
-            'zh-Hant': '繁體中文',
-            en: 'English',
-          }"
-          :aria-pressed="language === key"
-          @click="language = key"
-        >
-          {{ label }}
-        </button>
-      </div>
+    <h2>{{ m[24] }}</h2>
+    <p class="lead">{{ m[25] }}</p>
+    <div class="steps why">
+      <article v-for="i in [26, 28, 30]" :key="i">
+        <h3>{{ m[i] }}</h3>
+        <p>{{ m[i + 1] }}</p>
+      </article>
     </div>
-    <div :lang="language" dir="ltr">
+    <div>
       <div class="intro">
         <div>
           <h3>{{ m[0] }}</h3>
@@ -139,14 +125,16 @@ function run() {
   border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-.tabs button {
-  padding: 9px;
-  color: var(--ink);
+.lead {
+  max-width: 80ch;
+  margin: 18px 0;
 }
-.tabs [aria-pressed="true"] {
-  background: var(--surface);
+.why article h3 {
   color: var(--primaryOnLight);
-  border-radius: 8px;
+}
+.mission code {
+  direction: ltr;
+  text-align: left;
 }
 .intro,
 .lab,
@@ -154,7 +142,7 @@ function run() {
   display: grid;
   gap: 28px;
   margin: 28px 0;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 .intro,
 .lab {
