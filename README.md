@@ -28,3 +28,6 @@ https://www.spacelibre.cn/hooks/github 接收 GitHub push 事件。独立的 slh
 - 说清学生、研究者、企业和赞助人能贡献什么，以及哪些成果将公开。
 - 全站只使用顶部语言选择和自动识别。新增正文、实验、按钮与结果同步覆盖全部语言。
 
+
+## GitHub 生态目录
+/#repositories 展示公开仓库快照。使用已登录的 GitHub CLI 运行 npm run check:catalog，对照公开列表和派生、归档、许可、语言状态。变更时审核 README 与上游归属，更新 repos.json、catalog.json 的 22 种摘要及 test.js 数量断言。topic 5 至 9 分别代表轨道、导航、环境、可视化和基础设施。线上访问无需令牌。八个网站入口与源码目录分别计数。

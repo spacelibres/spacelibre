@@ -1,4 +1,7 @@
 <script setup>
+import Catalog from "./Catalog.vue";
+import catalog from "./catalog.json";
+import repositories from "./repos.json";
 import Mission from "./Mission.vue";
 import { focus, guide } from "./mission";
 const missionCopy = computed(() => guide[lang.value]);
@@ -237,6 +240,9 @@ window.addEventListener("scroll", () => {
           </button>
         </div>
       </div>
+      <a class="repojump" href="#repositories"
+        >{{ catalog[lang].ui[0] }} · {{ repositories.length }} ↓</a
+      >
       <p class="project-intro">{{ missionCopy[32] }}</p>
       <div class="grid">
         <template v-for="([name, url, type, icon], i) in projects"
@@ -256,6 +262,7 @@ window.addEventListener("scroll", () => {
         >
       </div>
     </section>
+    <Catalog :lang="lang" :all="t[11]" />
     <section class="wrap" id="sponsor">
       <div>
         <h2>{{ support[0] }}</h2>

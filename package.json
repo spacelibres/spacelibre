@@ -1,11 +1,12 @@
 {
   "name": "spacelibre",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "",
   "scripts": {
     "test": "node test.js",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "check:catalog": "node check-catalog.js"
   },
   "repository": {
     "type": "git",

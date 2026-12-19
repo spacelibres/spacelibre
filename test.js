@@ -25,6 +25,8 @@ try {
         ["ar", "fa", "he"].includes(lang) ? "rtl" : "ltr",
       );
       assert.equal(await page.locator("#roadmap details").count(), 10);
+      assert.equal(await page.locator(".repo").count(), 28);
+      assert.equal(await page.locator(".fork").count(), 12);
       assert.equal(roadmap[lang].length, 45);
       assert(roadmap[lang].every((s) => s.trim()));
       assert.equal(guide[lang].length, 37);
@@ -104,6 +106,11 @@ try {
   await page.waitForSelector("[aria-label=VI]");
   assert.equal(await page.inputValue("[aria-label=VI]"), "5");
 
+  await page.locator("#repositories input").fill("spacesafety");
+  assert.equal(await page.locator(".repo").count(), 1);
+  await page.locator("#repositories input").clear();
+  await page.locator("#repositories button").last().click();
+  assert.equal(await page.locator(".repo").count(), 12);
   await page.locator(".filters button").nth(2).click();
   assert.equal(await page.locator(".grid a").count(), 4);
   assert(

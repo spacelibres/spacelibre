@@ -572,3 +572,9 @@ article:target h2 {
 #sponsor p + p {
   margin-top: 8px;
 }
+.repojump {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--primaryOnLight);
+  font-weight: bold;
+}
